@@ -1,0 +1,70 @@
+<div class="container">
+  <h2>User CRUD</h2>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <form (ngSubmit)="saveUser()" #userFormRef="ngForm" class="form">
+    <div class="field">
+      <label>Name</label>
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="userForm.name"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="userForm.email"
+        required
+      />
+    </div>
+
+    <div class="actions">
+      <button type="submit">
+        {{ editingId === null ? 'Create' : 'Update' }}
+      </button>
+      <button type="button" (click)="resetForm()">Cancel</button>
+    </div>
+  </form>
+
+  <hr />
+
+  <h3>Users</h3>
+
+  @if (loading) {
+    <div>Loading...</div>
+  }
+  @if (!loading && users.length > 0) {
+    <table>
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+        @for (user of users; track user.id) {
+          <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              <button type="button" (click)="editUser(user)">Edit</button>
+              <button type="button" (click)="deleteUser(user.id)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  @if(!loading && users.length === 0) {
+  <p>No users found.</p>
+  }
+</div>
